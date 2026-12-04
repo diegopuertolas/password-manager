@@ -58,7 +58,10 @@ async function renderCategories() {
       })
       
       const deleteBtn = li.querySelector('.bin-icon');
-      deleteBtn.addEventListener('click', () => handleDeleteCategory(category.id, category.name));
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleDeleteCategory(category.id, category.name);
+      });
 
       ul.appendChild(li);
     });
@@ -92,8 +95,10 @@ async function handleDeleteCategory(id, name) {
     if (deleted) {
       if (selectedCategoryId === id) {
         selectedCategoryId = null;
+        selectedCategoryName = '';
+        sitesList.innerHTML = '';
       }
-      renderCategories();
+      await renderCategories();
     }
   } catch (error) {
     console.error(`Error deleting category: ${error}`)
