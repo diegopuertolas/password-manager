@@ -206,13 +206,16 @@ async function handleDeleteSite(id, name) {
   if (isDeleting) return;
   isDeleting = true;
   
-  const confirmed = await confirmDelete(name)
-  if (!confirmed) return;
   try {
+    const confirmed = await confirmDelete(name)
+    if (!confirmed) return;
+    
     const deleted = await apiService.deleteSite(id);
-    if (deleted) renderSites(selectedCategoryId);
-  } catch (erorr) {
-    console.error(`Error al borrar el site: ${site}`)
+    if (deleted) {
+      await renderSites(selectedCategoryId);
+    }
+  } catch (error) {
+    console.error(`Error deleting site: ${error}`);
   } finally {
     isDeleting = false;
   }
