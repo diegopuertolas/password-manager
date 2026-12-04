@@ -84,9 +84,10 @@ async function handleDeleteCategory(id, name) {
   if (isDeleting) return;
   isDeleting = true;
 
-  const confirmed = await confirmDelete(name);
-  if (!confirmed) return;
   try {
+    const confirmed = await confirmDelete(name);
+    if (!confirmed) return;
+    
     const deleted = await apiService.deleteCategory(id);
     if (deleted) {
       if (selectedCategoryId === id) {
@@ -95,7 +96,7 @@ async function handleDeleteCategory(id, name) {
       renderCategories();
     }
   } catch (error) {
-    console.error(`Error al eliminar la categoría: ${error}`)
+    console.error(`Error deleting category: ${error}`)
   } finally {
     isDeleting = false;
   }
