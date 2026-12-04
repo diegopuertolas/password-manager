@@ -58,7 +58,10 @@ async function renderCategories() {
       })
       
       const deleteBtn = li.querySelector('.bin-icon');
-      deleteBtn.addEventListener('click', () => handleDeleteCategory(category.id, category.name));
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleDeleteCategory(category.id, category.name);
+      });
 
       ul.appendChild(li);
     });
@@ -84,18 +87,21 @@ async function handleDeleteCategory(id, name) {
   if (isDeleting) return;
   isDeleting = true;
 
-  const confirmed = await confirmDelete(name);
-  if (!confirmed) return;
   try {
+    const confirmed = await confirmDelete(name);
+    if (!confirmed) return;
+    
     const deleted = await apiService.deleteCategory(id);
     if (deleted) {
       if (selectedCategoryId === id) {
         selectedCategoryId = null;
+        selectedCategoryName = '';
+        sitesList.innerHTML = '';
       }
-      renderCategories();
+      await renderCategories();
     }
   } catch (error) {
-    console.error(`Error al eliminar la categoría: ${error}`)
+    console.error(`Error deleting category: ${error}`)
   } finally {
     isDeleting = false;
   }
@@ -205,13 +211,16 @@ async function handleDeleteSite(id, name) {
   if (isDeleting) return;
   isDeleting = true;
   
-  const confirmed = await confirmDelete(name)
-  if (!confirmed) return;
   try {
+    const confirmed = await confirmDelete(name)
+    if (!confirmed) return;
+    
     const deleted = await apiService.deleteSite(id);
-    if (deleted) renderSites(selectedCategoryId);
-  } catch (erorr) {
-    console.error(`Error al borrar el site: ${site}`)
+    if (deleted) {
+      await renderSites(selectedCategoryId);
+    }
+  } catch (error) {
+    console.error(`Error deleting site: ${error}`);
   } finally {
     isDeleting = false;
   }

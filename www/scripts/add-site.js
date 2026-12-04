@@ -77,7 +77,7 @@ siteForm.addEventListener('submit', async (e) => {
 
   const isNameValid = validateField(nameInput, nameError, 3, 'The name must be at least 3 characters long.');
   const isUserValid = validateField(userInput, userError, 3, 'The user must be at least 3 characters long.');
-  const isPassValid = validateField(passwordInput, passwordError, 8, 'The password must be at least 3 characters long.');
+  const isPassValid = validateField(passwordInput, passwordError, 8, 'The password must be at least 8 characters long.');
 
   if (!isNameValid || !isUserValid || !isPassValid) return;
 
@@ -121,6 +121,6 @@ userInput.addEventListener('blur', () => {
   validateField(userInput, userError, 3, 'The user must be at least 3 characters long.');
 });
 
-passwordError.addEventListener('blur', () => {
-  validateField(passwordInput, passwordError, 8, 'The password must be at least 3 characters long.');
+passwordInput.addEventListener('blur', () => {
+  validateField(passwordInput, passwordError, 8, 'The password must be at least 8 characters long.');
 });
