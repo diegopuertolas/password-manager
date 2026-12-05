@@ -12,29 +12,33 @@ const categoryError = document.getElementById('category-error');
 const sitesList = document.getElementById('sites-list');
 const btnAddSite = document.getElementById('btn-add-site');
 const categoryIconSelect = document.getElementById('category-icon');
+const searchInput = document.getElementById('search-input');
 
 let selectedCategoryId = null;
 let selectedCategoryName = '';
 let isDeleting = false;
+let allCategories = [];
+let currentSites = [];
 
-async function renderCategories() {
-  try {
-    const categories = await apiService.getAllCategories();
+function drawCategories(categories) {
+  ul.innerHTML = '';
 
-    ul.innerHTML = '';
-    
-    categories.forEach(category => {
-      
-      const li = document.createElement('li');
-      li.className = 'category';
+  if (categories.length === 0) {
+    ul.innerHTML = '<li class="empty-table">No categories found</li>';
+    return;
+  }
 
-      const icon = category.icon || '📁';
+  categories.forEach(category => {
+    const li = document.createElement('li');
+    li.className = 'category';
 
-      if (category.id === selectedCategoryId) {
-        li.classList.add('category--active');
-      }
+    const icon = category.icon || '📁';
 
-      li.innerHTML = `
+    if (category.id === selectedCategoryId) {
+      li.classList.add('category--active');
+    }
+
+    li.innerHTML = `
         <div class="category-container">
           <div class="category-container__info">
             <span>${icon}</span>
@@ -46,25 +50,31 @@ async function renderCategories() {
         </div>
       `;
 
-      li.addEventListener('click', () => {
-        const currentActive = ul.querySelector('.category--active');
-        if (currentActive) currentActive.classList.remove('category--active');
-        
-        li.classList.add('category--active');
+    li.addEventListener('click', () => {
+      const currentActive = ul.querySelector('.category--active');
+      if (currentActive) currentActive.classList.remove('category--active');
 
-        selectedCategoryId = category.id;
-        selectedCategoryName = category.name;
-        renderSites(category.id);
-      })
-      
-      const deleteBtn = li.querySelector('.bin-icon');
-      deleteBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        handleDeleteCategory(category.id, category.name);
-      });
+      li.classList.add('category--active');
 
-      ul.appendChild(li);
+      selectedCategoryId = category.id;
+      selectedCategoryName = category.name;
+      renderSites(category.id);
+    })
+
+    const deleteBtn = li.querySelector('.bin-icon');
+    deleteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleDeleteCategory(category.id, category.name);
     });
+
+    ul.appendChild(li);
+  });
+}
+
+async function renderCategories() {
+  try {
+    allCategories = await apiService.getAllCategories();
+    drawCategories(allCategories);
   } catch (error) {
     console.error(`Error rendering categories: ${error}`);
   }
@@ -90,12 +100,13 @@ async function handleDeleteCategory(id, name) {
   try {
     const confirmed = await confirmDelete(name);
     if (!confirmed) return;
-    
+
     const deleted = await apiService.deleteCategory(id);
     if (deleted) {
       if (selectedCategoryId === id) {
         selectedCategoryId = null;
         selectedCategoryName = '';
+        currentSites = [];
         sitesList.innerHTML = '';
       }
       await renderCategories();
@@ -138,7 +149,7 @@ categoryForm.addEventListener('submit', async (e) => {
   const icon = categoryIconSelect.value;
 
   if (!validateCategoryName()) return;
-  
+
   try {
     const created = await apiService.createCategory(name, icon);
     if (created) {
@@ -147,30 +158,27 @@ categoryForm.addEventListener('submit', async (e) => {
     }
   } catch (error) {
     console.error(`Error creating category: ${error}`);
-  }      
+  }
 })
 
-async function renderSites(categoryId) {
-  try {
-    const sites = await apiService.getSites(categoryId);
+function drawSites(sites) {
+  sitesList.innerHTML = '';
 
-    sitesList.innerHTML = '';
-
-    if (sites.length === 0) {
-      sitesList.innerHTML = `
+  if (sites.length === 0) {
+    sitesList.innerHTML = `
         <tr>
           <td colspan="5" class="empty-table" >No sites available</td>
         </tr>
       `;
-      return;
-    }
+    return;
+  }
 
-    sites.forEach(site => {
-      const tr = document.createElement('tr');
-      const date = new Date(site.createdAt).toLocaleDateString('es-ES');
-      const hiddenPassword = '*'.repeat(site.password.length);
-      
-      tr.innerHTML = `
+  sites.forEach(site => {
+    const tr = document.createElement('tr');
+    const date = new Date(site.createdAt).toLocaleDateString('es-ES');
+    const hiddenPassword = '*'.repeat(site.password.length);
+
+    tr.innerHTML = `
         <td>${site.name}</td>
         <td>${site.user}</td>
         <td class="password-cell">${hiddenPassword}</td>
@@ -182,29 +190,34 @@ async function renderSites(categoryId) {
         </td>      
       `;
 
-      const passwordCell = tr.querySelector('.password-cell');
-      let isPasswordVisible = false; 
-      
-      passwordCell.addEventListener('click', () => {
-        isPasswordVisible = !isPasswordVisible;
-        passwordCell.textContent = isPasswordVisible ? site.password : hiddenPassword;
-      })
+    const passwordCell = tr.querySelector('.password-cell');
+    let isPasswordVisible = false;
 
-      const openUrlBtn = tr.querySelector('.btn-open');
-      openUrlBtn.addEventListener('click', () => {
-        if (!site.url) return;
+    passwordCell.addEventListener('click', () => {
+      isPasswordVisible = !isPasswordVisible;
+      passwordCell.textContent = isPasswordVisible ? site.password : hiddenPassword;
+    })
 
-        const hasProtocol = site.url.startsWith('http://') || site.url.startsWith('https://');
-        const url = hasProtocol ? site.url : `https://${site.url}`;
-        window.open(url, '_blank');
-      });
+    const openUrlBtn = tr.querySelector('.btn-open');
+    openUrlBtn.addEventListener('click', () => {
+      if (!site.url) return;
 
-      const deleteBtn = tr.querySelector('.btn-delete');
-      deleteBtn.addEventListener('click', () => handleDeleteSite(site.id, site.name));
-
-      sitesList.appendChild(tr);
+      const hasProtocol = site.url.startsWith('http://') || site.url.startsWith('https://');
+      const url = hasProtocol ? site.url : `https://${site.url}`;
+      window.open(url, '_blank');
     });
 
+    const deleteBtn = tr.querySelector('.btn-delete');
+    deleteBtn.addEventListener('click', () => handleDeleteSite(site.id, site.name));
+
+    sitesList.appendChild(tr);
+  });
+}
+
+async function renderSites(categoryId) {
+  try {
+    currentSites = await apiService.getSites(categoryId);
+    drawSites(currentSites);
   } catch (error) {
     console.error(`Error rendering sites: ${error}`)
   }
@@ -213,11 +226,11 @@ async function renderSites(categoryId) {
 async function handleDeleteSite(id, name) {
   if (isDeleting) return;
   isDeleting = true;
-  
+
   try {
     const confirmed = await confirmDelete(name)
     if (!confirmed) return;
-    
+
     const deleted = await apiService.deleteSite(id);
     if (deleted) {
       await renderSites(selectedCategoryId);
