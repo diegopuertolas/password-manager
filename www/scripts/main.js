@@ -131,7 +131,11 @@ btnAddCategory.addEventListener('click', () => {
 
 btnAddSite.addEventListener('click', () => {
   if (!selectedCategoryId) {
-    alert('Please, select a category if you want to create a site.')
+    Swal.fire({
+      icon: 'info',
+      title: 'No category selected',
+      text: 'Please select a category before adding a site.'
+    });
     return;
   }
 
