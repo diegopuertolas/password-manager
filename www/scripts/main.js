@@ -76,6 +76,7 @@ function drawCategories(categories) {
 async function renderCategories() {
   try {
     allCategories = await apiService.getAllCategories();
+    searchCategoriesInput.value = '';
     drawCategories(allCategories);
   } catch (error) {
     console.error(`Error rendering categories: ${error}`);
@@ -110,6 +111,7 @@ async function handleDeleteCategory(id, name) {
         selectedCategoryName = '';
         currentSites = [];
         sitesList.innerHTML = '';
+        searchSitesInput.value = '';
       }
       await renderCategories();
     }
@@ -219,6 +221,7 @@ function drawSites(sites) {
 async function renderSites(categoryId) {
   try {
     currentSites = await apiService.getSites(categoryId);
+    searchSitesInput.value = '';
     drawSites(currentSites);
   } catch (error) {
     console.error(`Error rendering sites: ${error}`)
