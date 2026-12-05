@@ -194,7 +194,6 @@ function drawSites(sites) {
         <td class="actions-cell">
           <img src="./assets/web-icon.svg" alt="Go to website icon" class="action-btn btn-open">
           <img src="./assets/bin-icon.svg" alt="Delete site icon" class="action-btn btn-delete">
-          <img src="./assets/edit-icon.svg" alt="Edit site icon" class="action-btn btn-edit">
         </td>      
       `;
 
