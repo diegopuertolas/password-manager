@@ -192,9 +192,11 @@ async function renderSites(categoryId) {
 
       const openUrlBtn = tr.querySelector('.btn-open');
       openUrlBtn.addEventListener('click', () => {
-        if (site.url) {
-          window.open(site.url, '_blank')
-        }
+        if (!site.url) return;
+
+        const hasProtocol = site.url.startsWith('http://') || site.url.startsWith('https://');
+        const url = hasProtocol ? site.url : `https://${site.url}`;
+        window.open(url, '_blank');
       });
 
       const deleteBtn = tr.querySelector('.btn-delete');
@@ -204,7 +206,7 @@ async function renderSites(categoryId) {
     });
 
   } catch (error) {
-    console.error(`Error al cargar los sites: ${error}`)
+    console.error(`Error rendering sites: ${error}`)
   }
 }
 
