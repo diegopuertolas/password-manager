@@ -32,7 +32,7 @@ export default class Api {
   async getSites(id) {
     const result = await fetch(`${this.url}/categories/${id}`);
     if (!result.ok) return [];
-    const data = result.json();
+    const data = await result.json();
     return data.sites || [];
   }
 
