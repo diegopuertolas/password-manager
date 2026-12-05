@@ -176,9 +176,9 @@ async function renderSites(categoryId) {
         <td class="password-cell">${hiddenPassword}</td>
         <td>${date}</td>
         <td class="actions-cell">
-          <img src="./assets/web-icon.svg" alt="Icono de ir a la web" class="action-btn btn-open">
-          <img src="./assets/bin-icon.svg" alt="Icono de borrar site" class="action-btn btn-delete">
-          <img src="./assets/edit-icon.svg" alt="Icono de editar site" class="action-btn btn-edit">
+          <img src="./assets/web-icon.svg" alt="Go to website icon" class="action-btn btn-open">
+          <img src="./assets/bin-icon.svg" alt="Delete site icon" class="action-btn btn-delete">
+          <img src="./assets/edit-icon.svg" alt="Edit site icon" class="action-btn btn-edit">
         </td>      
       `;
 
