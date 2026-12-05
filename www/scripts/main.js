@@ -159,7 +159,7 @@ async function renderSites(categoryId) {
     if (sites.length === 0) {
       sitesList.innerHTML = `
         <tr>
-          <td colspan="4" class="empty-table" >No sites available</td>
+          <td colspan="5" class="empty-table" >No sites available</td>
         </tr>
       `;
       return;
@@ -176,9 +176,9 @@ async function renderSites(categoryId) {
         <td class="password-cell">${hiddenPassword}</td>
         <td>${date}</td>
         <td class="actions-cell">
-          <img src="../assets/web-icon.svg" alt="Icono de ir a la web" class="action-btn btn-open">
-          <img src="../assets/bin-icon.svg" alt="Icono de borrar site" class="action-btn btn-delete">
-          <img src="../assets/edit-icon.svg" alt="Icono de editar site" class="action-btn btn-edit">
+          <img src="./assets/web-icon.svg" alt="Icono de ir a la web" class="action-btn btn-open">
+          <img src="./assets/bin-icon.svg" alt="Icono de borrar site" class="action-btn btn-delete">
+          <img src="./assets/edit-icon.svg" alt="Icono de editar site" class="action-btn btn-edit">
         </td>      
       `;
 
