@@ -58,9 +58,29 @@ function generatePassword() {
   const allChars = numbers + lowerChars + upperChars + symbols;
   
   let password = '';
-  for (let i = 0; i < length; i++) {
-    const randomIndex = Math.floor(Math.random() * allChars.length);
-    password += allChars[randomIndex];
+  let isValid = false;
+
+  while (!isValid) {
+    password = '';
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * allChars.length);
+      password += allChars[randomIndex];
+    }
+
+    /*
+    const chars = [...password];
+    const hasNumber = chars.some(c => numbers.includes(c));
+    const hasLower = chars.some(c => lowerChars.includes(c));
+    const hasUpper = chars.some(c => upperChars.includes(c));
+    const hasSymbol = chars.some(c => symbols.includes(c));
+    */
+
+    const hasNumber = /[0-9]/.test(password);
+    const hasLower = /[a-z]/.test(password);
+    const hasUpper = /[A-Z]/.test(password);
+    const hasSymbol = /[^a-zA-Z0-9]/.test(password);
+
+    isValid = hasNumber && hasLower && hasUpper && hasSymbol;
   }
 
   return password;

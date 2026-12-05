@@ -41,7 +41,7 @@ async function renderCategories() {
             <span>${category.name}</span>
           </div>  
           <button class="bin-icon">
-            <img src="../assets/bin-icon.svg" alt="Icono de borrar site" class="action-btn btn-delete" width="17px" height="17px">
+            <img src="./assets/bin-icon.svg" alt="Delete category icon" class="action-btn btn-delete" width="17px" height="17px">
           </button>  
         </div>
       `;
@@ -66,7 +66,7 @@ async function renderCategories() {
       ul.appendChild(li);
     });
   } catch (error) {
-    console.error(`Error al cargar las categorias: ${error}`);
+    console.error(`Error rendering categories: ${error}`);
   }
 }
 
@@ -108,7 +108,9 @@ async function handleDeleteCategory(id, name) {
 }
 
 btnAddCategory.addEventListener('click', () => {
+  categoryForm.reset();
   categoryNameInput.classList.remove('input-error');
+  categoryError.textContent = '';
   categoryDialog.showModal();
 });
 
@@ -144,21 +146,20 @@ categoryForm.addEventListener('submit', async (e) => {
       renderCategories();
     }
   } catch (error) {
-    console.error(`Error al crear la categoría: ${error}`);
+    console.error(`Error creating category: ${error}`);
   }      
 })
 
 async function renderSites(categoryId) {
   try {
-    const data = await apiService.getSites(categoryId);
-    const sites = data.sites;
+    const sites = await apiService.getSites(categoryId);
 
     sitesList.innerHTML = '';
 
     if (sites.length === 0) {
       sitesList.innerHTML = `
         <tr>
-          <td colspan="4" class="empty-table" >No sites available</td>
+          <td colspan="5" class="empty-table" >No sites available</td>
         </tr>
       `;
       return;
@@ -175,9 +176,9 @@ async function renderSites(categoryId) {
         <td class="password-cell">${hiddenPassword}</td>
         <td>${date}</td>
         <td class="actions-cell">
-          <img src="../assets/web-icon.svg" alt="Icono de ir a la web" class="action-btn btn-open">
-          <img src="../assets/bin-icon.svg" alt="Icono de borrar site" class="action-btn btn-delete">
-          <img src="../assets/edit-icon.svg" alt="Icono de editar site" class="action-btn btn-edit">
+          <img src="./assets/web-icon.svg" alt="Go to website icon" class="action-btn btn-open">
+          <img src="./assets/bin-icon.svg" alt="Delete site icon" class="action-btn btn-delete">
+          <img src="./assets/edit-icon.svg" alt="Edit site icon" class="action-btn btn-edit">
         </td>      
       `;
 
@@ -191,9 +192,11 @@ async function renderSites(categoryId) {
 
       const openUrlBtn = tr.querySelector('.btn-open');
       openUrlBtn.addEventListener('click', () => {
-        if (site.url) {
-          window.open(site.url, '_blank')
-        }
+        if (!site.url) return;
+
+        const hasProtocol = site.url.startsWith('http://') || site.url.startsWith('https://');
+        const url = hasProtocol ? site.url : `https://${site.url}`;
+        window.open(url, '_blank');
       });
 
       const deleteBtn = tr.querySelector('.btn-delete');
@@ -203,7 +206,7 @@ async function renderSites(categoryId) {
     });
 
   } catch (error) {
-    console.error(`Error al cargar los sites: ${error}`)
+    console.error(`Error rendering sites: ${error}`)
   }
 }
 
