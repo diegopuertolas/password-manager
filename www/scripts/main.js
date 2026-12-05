@@ -12,7 +12,9 @@ const categoryError = document.getElementById('category-error');
 const sitesList = document.getElementById('sites-list');
 const btnAddSite = document.getElementById('btn-add-site');
 const categoryIconSelect = document.getElementById('category-icon');
-const searchInput = document.getElementById('search-input');
+const searchSitesInput = document.getElementById('search-sites');
+const searchCategoriesInput = document.getElementById('search-categories');
+
 
 let selectedCategoryId = null;
 let selectedCategoryName = '';
@@ -259,3 +261,19 @@ function validateCategoryName() {
 categoryNameInput.addEventListener('blur', validateCategoryName);
 
 renderCategories();
+
+searchCategoriesInput.addEventListener('input', () => {
+  const query = searchCategoriesInput.value.trim().toLowerCase();
+
+  const filteredCategories = allCategories.filter(category => category.name.toLowerCase().includes(query));
+  drawCategories(filteredCategories);
+});
+
+searchSitesInput.addEventListener('input', () => {
+  if (!selectedCategoryId) return;
+
+  const query = searchSitesInput.value.trim().toLowerCase();
+
+  const filteredSites = currentSites.filter(site => site.name.toLowerCase().includes(query));
+  drawSites(filteredSites);
+});

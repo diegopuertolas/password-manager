@@ -35,7 +35,9 @@ h1, h2, p {
 .search-input {
   font-family: "Roboto", sans-serif;
   padding: 6px 12px;
-  width: 260px;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
   border: 2px solid black;
   border-radius: 15px;
 }
@@ -80,6 +82,7 @@ main {
   text-align: center;
   font-weight: 800;
   text-decoration: underline;
+  margin-bottom: 10px;
 }
 
 .table {
