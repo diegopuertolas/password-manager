@@ -26,7 +26,7 @@ if (!categoryId) {
 }
 
 if (categoryName) {
-  addSiteTitle.textContent = `Pass Saver · Añadiendo site a ${categoryName}`
+  addSiteTitle.textContent = `Pass Saver · Adding site to ${categoryName}`
 }
 
 btnCancel.addEventListener('click', () => {
@@ -115,7 +115,7 @@ siteForm.addEventListener('submit', async (e) => {
       window.location.href = 'index.html';
     }
   } catch (error) {
-    console.error(`Error al crear el site: ${error}`);
+    console.error(`Error creating site: ${error}`);
   }
 })
 
