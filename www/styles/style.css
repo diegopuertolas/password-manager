@@ -32,6 +32,16 @@ h1, h2, p {
   font-weight: 900;
 }
 
+.search-input {
+  font-family: "Roboto", sans-serif;
+  padding: 6px 12px;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+  border: 2px solid black;
+  border-radius: 15px;
+}
+
 .button-container__btn {
   font-family: "Roboto", sans-serif;
   font-weight: 600;
@@ -72,6 +82,7 @@ main {
   text-align: center;
   font-weight: 800;
   text-decoration: underline;
+  margin-bottom: 10px;
 }
 
 .table {
