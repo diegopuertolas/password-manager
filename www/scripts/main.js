@@ -41,7 +41,7 @@ async function renderCategories() {
             <span>${category.name}</span>
           </div>  
           <button class="bin-icon">
-            <img src="../assets/bin-icon.svg" alt="Icono de borrar site" class="action-btn btn-delete" width="17px" height="17px">
+            <img src="./assets/bin-icon.svg" alt="Delete category icon" class="action-btn btn-delete" width="17px" height="17px">
           </button>  
         </div>
       `;
@@ -66,7 +66,7 @@ async function renderCategories() {
       ul.appendChild(li);
     });
   } catch (error) {
-    console.error(`Error al cargar las categorias: ${error}`);
+    console.error(`Error rendering categories: ${error}`);
   }
 }
 
