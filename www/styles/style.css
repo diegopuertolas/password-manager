@@ -99,12 +99,6 @@ thead {
   background-color: rgb(215, 240, 250);
 }
 
-.category {
-  font-family: "Roboto";
-  font-weight: 400;
-  margin-bottom: 5px;
-}
-
 .category-container {
   display: flex;
   align-items: center;
@@ -121,11 +115,6 @@ thead {
   background: none;
   border: none;
   cursor: pointer;
-}
-
-.lucide-trash:hover {
-  color: red;
-  transition: 0.3s;
 }
 
 .dialog {
@@ -167,11 +156,6 @@ thead {
   cursor: pointer;
 }
 
-.category.active {
-  background-color: rgb(215, 240, 250);
-  font-weight: 600;
-}
-
 .table td, .table th {
   padding: 8px;
   text-align: center;
@@ -196,6 +180,12 @@ thead {
   background-color: #ffe6e6;
 }
 
+#categories-list {
+  list-style: none;
+  padding: 0;
+}
+
 .category--active {
-  background-color: rgb(215, 240, 250);;
+  background-color: rgb(215, 240, 250);
+  font-weight: 600;
 }
