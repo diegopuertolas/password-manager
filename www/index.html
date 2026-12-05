@@ -17,19 +17,15 @@
 </head>
 
 <body>
-  
+
+  <!-- Header -->
   <header class="header">
     <div class="information-box">
       <img src="./assets/password-icon.svg" alt="Logo Password Manager">
       <h1 class="header__title">Pass Saver</h1>
     </div>
 
-    <input 
-      type="search" 
-      id="search-sites" 
-      class="search-input" 
-      placeholder="Search sites..."
-    >
+    <input type="search" id="search-sites" class="search-input" placeholder="Search sites...">
 
     <div class="button-container">
       <button id="btn-add-category" class="button-container__btn">Add category</button>
@@ -38,18 +34,16 @@
   </header>
 
   <main>
+
+    <!-- Categories sidebar -->
     <aside class="aside">
       <h2 class="aside__title">Categories</h2>
-      <input 
-        type="search" 
-        id="search-categories" 
-        class="search-input" 
-        placeholder="Search categories..."
-      >
+      <input type="search" id="search-categories" class="search-input" placeholder="Search categories...">
       <ul id="categories-list">
       </ul>
     </aside>
 
+    <!-- Sites table -->
     <table class="table">
       <thead>
         <tr>
@@ -61,11 +55,12 @@
         </tr>
       </thead>
       <tbody id="sites-list">
-        
+
       </tbody>
     </table>
   </main>
 
+  <!-- Add category dialog -->
   <dialog id="category-dialog" class="dialog">
     <h2 class="dialog__title">Add Category</h2>
     <form id="category-form" class="dialog__form">
@@ -81,7 +76,7 @@
         <option value="🎮">🎮 Games</option>
         <option value="🛒">🛒 Shopping</option>
       </select>
-      
+
       <p id="category-error" class="error-msg"></p>
       <div class="dialog__buttons">
         <button type="submit" class="btn-container__btn">Ok</button>
