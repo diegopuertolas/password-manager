@@ -108,7 +108,9 @@ async function handleDeleteCategory(id, name) {
 }
 
 btnAddCategory.addEventListener('click', () => {
+  categoryForm.reset();
   categoryNameInput.classList.remove('input-error');
+  categoryError.textContent = '';
   categoryDialog.showModal();
 });
 
@@ -144,7 +146,7 @@ categoryForm.addEventListener('submit', async (e) => {
       renderCategories();
     }
   } catch (error) {
-    console.error(`Error al crear la categoría: ${error}`);
+    console.error(`Error creating category: ${error}`);
   }      
 })
 
