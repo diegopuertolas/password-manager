@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add a site</title>
+  <link rel="icon" href="./assets/password-icon.svg" type="image/svg">
+  <link rel="stylesheet" href="./styles/add-site.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1 id="add-site-title" class="header__title">Pass Server · Add Site</h1>
+  </header>
+
+  <main class="form-main">
+
+    <!-- Add site form -->
+    <form id="site-form" class="site-form">
+      <label for="site-name">Name *</label>
+      <input type="text" id="site-name" placeholder="Ex. Google">
+      <p id="name-error" class="error-msg"></p>
+
+      <label for="site-url">URL</label>
+      <input type="text" id="site-url" placeholder="https://google.com">
+
+      <label for="site-user">User *</label>
+      <input type="text" id="site-user" placeholder="Your user">
+      <p id="user-error" class="error-msg"></p>
+
+      <div>
+        <label for="site-password">Password *</label>
+        <button type="button" class="generate-password-btn" id="generate-password-btn">
+          <img src="./assets/star-icon.svg" alt="Generate password icon">
+        </button>
+      </div>
+
+      <div class="password-wrapper">
+        <input type="password" id="site-password" placeholder="Your password">
+        <button type="button" id="toggle-password-btn" class="toggle-password-btn">
+          <img src="./assets/eye.svg" id="toggle-password-icon" alt="Show password">
+        </button>
+      </div>
+
+      <p id="password-error" class="error-msg"></p>
+
+      <label for="site-description">Description</label>
+      <textarea id="site-description" rows="4" placeholder="Description.."></textarea>
+
+      <div class="actions-buttons">
+        <button type="submit" class="actions-buttons__btn">Save</button>
+        <button type="button" id="btn-cancel" class="actions-buttons__btn">Cancel</button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="./scripts/add-site.js"></script>
+</body>
+
+</html>

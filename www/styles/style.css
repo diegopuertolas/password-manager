@@ -1,0 +1,191 @@
+body {
+  margin: 10px;
+}
+
+h1, h2, p {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+}
+
+.header {
+  border: 2px solid black;
+  border-radius: 10px;
+
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.information-box {
+  display: flex;
+  align-items: center;
+  gap: 7.5px
+}
+
+.preview-icon {
+  transform: translateY(-1px);
+}
+
+.header__title {
+  font-weight: 900;
+}
+
+.search-input {
+  font-family: "Roboto", sans-serif;
+  padding: 6px 12px;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+  border: 2px solid black;
+  border-radius: 15px;
+}
+
+.button-container__btn {
+  font-family: "Roboto", sans-serif;
+  font-weight: 600;
+
+  background-color: rgb(215, 240, 250);
+
+  padding: 5px 10px;
+
+  cursor: pointer;
+
+  border: 2px solid black;
+  border-radius: 15px;
+}
+
+.button-container__btn:hover {
+  background-color: rgb(170, 225, 250);
+  
+
+  transition: 0.25s;
+}
+
+.aside {
+  width: 230px;
+  padding: 10px;
+
+  border-right: 2px solid black;
+}
+
+main {
+  border: 2px solid black;
+  border-radius: 10px;
+
+  margin-top: 10px;
+  display: flex;
+}
+
+.aside__title {
+  text-align: center;
+  font-weight: 800;
+  text-decoration: underline;
+  margin-bottom: 10px;
+}
+
+.table {
+  flex: 1;
+  height: fit-content;
+  margin: 10px;
+  border: 1px solid black;
+  border-spacing: 0;
+  
+  font-family: "Roboto", sans-serif;
+}
+
+thead {
+  background-color: rgb(215, 240, 250);
+}
+
+.category-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 12px;
+}
+
+.category-container__info {
+  display: flex;
+  gap: 10px;
+}
+
+.bin-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.dialog {
+  border: 2px solid black;
+  width: 400px;
+  border-radius: 10px;
+  padding: 20px;
+  font-family: "Roboto", sans-serif;
+}
+
+.dialog__title {
+  font-weight: bold;
+}
+
+.dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.dialog__buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.error-msg {
+  color: red;
+}
+
+.category {
+  font-family: "Roboto";
+  font-weight: 400;
+  margin-bottom: 5px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.table td, .table th {
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #ccc;
+}
+
+.empty-table {
+  color: #777;
+  padding: 15px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 0 3px;
+}
+
+.input-error {
+  border: 2px solid red !important;
+  background-color: #ffe6e6;
+}
+
+#categories-list {
+  list-style: none;
+  padding: 0;
+}
+
+.category--active {
+  background-color: rgb(215, 240, 250);
+  font-weight: 600;
+}

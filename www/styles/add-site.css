@@ -1,0 +1,77 @@
+.header {
+  padding: 20px;
+}
+
+.header__title {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  font-weight: 900;
+  text-align: center;
+}
+
+.form-main {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.site-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+  font-family: "Roboto", sans-serif;
+}
+
+.site-form input,
+.site-form textarea {
+  padding: 8px;
+  border: 1px solid black;
+  border-radius: 5px;
+  font-family: "Roboto", sans-serif;
+}
+
+.error-msg {
+  color: red;
+}
+
+.actions-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.generate-password-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.password-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-wrapper input {
+  flex: 1;
+}
+
+.toggle-password-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.input-error {
+  border: 2px solid red !important;
+  background-color: #ffe6e6;
+}
+
+.toggle-password-btn img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
