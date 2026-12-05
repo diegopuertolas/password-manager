@@ -152,8 +152,7 @@ categoryForm.addEventListener('submit', async (e) => {
 
 async function renderSites(categoryId) {
   try {
-    const data = await apiService.getSites(categoryId);
-    const sites = data.sites;
+    const sites = await apiService.getSites(categoryId);
 
     sitesList.innerHTML = '';
 
